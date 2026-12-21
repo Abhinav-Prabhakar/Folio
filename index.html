@@ -166,6 +166,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding-blo
 .rail button.qz span{border-radius:1px;transform:rotate(45deg)}
 .rail button.qz:hover span{transform:rotate(45deg) scale(1.4)}
 .rail button.qz.on span{transform:rotate(45deg) scale(1.6)}
+.rail button.on{z-index:2}
+.rail button:hover,.rail button:focus-visible{z-index:3}
 .rail button::after{bottom:calc(100% + 4px)}
 .rail .year{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:300;letter-spacing:.18em;font-variant-numeric:tabular-nums;transition:left .7s cubic-bezier(.2,.7,.2,1);padding-left:.18em}
 .rail .stem{position:absolute;top:18px;width:1px;height:12px;background:var(--acc);transition:left .7s cubic-bezier(.2,.7,.2,1),background-color 1s}
@@ -1710,8 +1712,7 @@ for (let y=Y0;y<=Y1;y+=TICK) railHTML += `<div class="tick${y%LAB===0?' major':'
 for (let y=Y0;y<=Y1;y+=LAB) railHTML += `<div class="lab" style="left:${yp(y)}%">${y}</div>`;
 railHTML += `<div class="stem" id="stem"></div><div class="year" id="year"></div>`;
 const order = BOOKS.map((b,i)=>i).filter(i => ypos(BOOKS[i]) != null).sort((a,b)=>ypos(BOOKS[a])-ypos(BOOKS[b]));
-const lane = {}; order.forEach((i,k)=>{ const prev=order[k-1]; lane[i] = (prev!=null && ypos(BOOKS[i])-ypos(BOOKS[prev]) < 2.5) ? (lane[prev]+1) : 0; });
-order.forEach(i => { const b = BOOKS[i]; railHTML += `<button data-i="${i}" ${b.quiz?'class="qz" ':''}data-tip="${b.quiz?"Today's quiz":escA(b.title)}" aria-label="${b.quiz?"Today's quiz":escA(b.title+', '+b.year)}" style="left:${ypos(b)}%;transform:translateY(${lane[i]*-9}px)"><span></span></button>`; });
+order.forEach(i => { const b = BOOKS[i]; railHTML += `<button data-i="${i}" ${b.quiz?'class="qz" ':''}data-tip="${b.quiz?"Today's quiz":escA(b.title)}" aria-label="${b.quiz?"Today's quiz":escA(b.title+', '+b.year)}" style="left:${ypos(b)}%"><span></span></button>`; });
 rail.innerHTML = railHTML;
 const railBtns = [...rail.querySelectorAll('button')];
 rail.addEventListener('click', e=>{ const b=e.target.closest('button'); if (b){ st.target=+b.dataset.i; st.flipT=0; } });
